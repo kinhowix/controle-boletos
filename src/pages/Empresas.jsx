@@ -219,12 +219,12 @@ export default function Empresas() {
   return (
     <MainLayout>
 
-      <h1 className="text-2xl font-semibold mb-2">
+      <h1 className="text-xl sm:text-2xl font-semibold mb-3 sm:mb-2">
         Empresas
       </h1>
 
       {/* FORM */}
-      <div className="bg-gray-800 p-4 md:p-6 rounded-2xl shadow-lg mb-8">
+      <div className="bg-gray-800 p-4 md:p-6 rounded-2xl shadow-lg mb-5 md:mb-8">
 
          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
@@ -297,40 +297,40 @@ export default function Empresas() {
       </div>
 
       {/* LISTA */}
-      <div className="bg-gray-800 p-4 md:p-6 rounded-2xl shadow-lg">
+      <div className="bg-gray-800 p-3 sm:p-4 md:p-6 rounded-2xl shadow-lg">
 
-        <div className="max-h-[500px] md:max-h-[400px] overflow-y-auto pr-2 scrollbar-thin">
+        <div className="lg:max-h-[400px] lg:overflow-y-auto lg:pr-2 scrollbar-thin">
           <input
             placeholder="Buscar por empresa ou CNPJ..."
-            className="bg-gray-700 border border-gray-600 p-3 md:p-2 rounded text-white mb-4 w-full text-sm"
+            className="bg-gray-700 border border-gray-600 p-2.5 md:p-2 rounded text-white mb-4 w-full text-sm"
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
           />
           
           {/* VISTA MOBILE (CASCATA) */}
-          <div className="lg:hidden space-y-3">
+          <div className="lg:hidden space-y-2.5">
             {empresasFiltradas.map((e) => (
-              <div key={e.id} className="bg-gray-900/40 p-3 rounded-lg border border-gray-700 shadow-sm uppercase">
+              <div key={e.id} className="bg-gray-900/60 p-3 rounded-xl border border-gray-700 shadow-sm uppercase">
                 <div className="flex justify-between items-start mb-2 gap-2">
                   <div className="flex-1 min-w-0">
-                    <div className="font-bold text-gray-100 truncate text-sm">{e.fantasia || e.razao}</div>
-                    <div className="text-[10px] text-gray-500">{e.cnpj}</div>
+                    <div className="font-bold text-gray-100 text-sm leading-snug break-words">{e.fantasia || e.razao}</div>
+                    <div className="text-[11px] text-gray-400 mt-0.5">{e.cnpj}</div>
                   </div>
-                  <div className="text-right">
-                    <div className="text-[10px] text-gray-400 font-bold">{e.cidade} - {e.uf}</div>
+                  <div className="text-right shrink-0">
+                    <div className="text-[11px] text-gray-400 font-bold whitespace-nowrap">{e.cidade}{e.uf ? ` - ${e.uf}` : ""}</div>
                   </div>
                 </div>
                 <div className="flex gap-2 pt-2 border-t border-gray-800 justify-end">
                   <button
                     onClick={() => abrirEdicao(e)}
-                    className="bg-blue-600 hover:bg-blue-700 px-4 py-1.5 rounded text-white text-[10px] font-bold"
+                    className="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg text-white text-xs font-bold"
                   >
                     Editar
                   </button>
                   <button
                     onClick={() => handleExcluir(e.id)}
                     disabled={role !== "admin"}
-                    className={`${role === "admin" ? "bg-red-600 hover:bg-red-700" : "bg-gray-600 cursor-not-allowed"} px-4 py-1.5 rounded text-white text-[10px] font-bold`}
+                    className={`${role === "admin" ? "bg-red-600 hover:bg-red-700" : "bg-gray-600 cursor-not-allowed"} px-4 py-2 rounded-lg text-white text-xs font-bold`}
                   >
                     Excluir
                   </button>
@@ -384,23 +384,23 @@ export default function Empresas() {
 
       {/* MODAL EDITAR */}
       {isEditModalOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-gray-800 p-6 rounded-2xl shadow-lg w-full max-w-lg">
-            <h2 className="text-xl font-semibold mb-4">Editar Empresa</h2>
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center z-50 p-3 sm:p-4">
+          <div className="bg-gray-800 p-4 sm:p-6 rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto border border-gray-700">
+            <h2 className="text-lg sm:text-xl font-semibold mb-4">Editar Empresa</h2>
 
-             <div className="grid grid-cols-2 gap-4">
+             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               <input
                 placeholder="CPF / CNPJ"
-                className="bg-gray-700 border border-gray-600 p-2 rounded text-white"
+                className="bg-gray-700 border border-gray-600 p-2.5 sm:p-2 rounded text-white"
                 value={editCnpj}
                 onChange={handleEditCNPJ}
               />
-              <div /> {/* Espaçador */}
+              <div className="hidden sm:block" /> {/* Espaçador */}
 
               {isEditCpf && (
                 <input
                   placeholder="Chave PIX (E-mail, CPF, Celular, etc)"
-                  className="bg-gray-700 border border-gray-600 p-2 rounded text-white col-span-2 shadow-[0_0_15px_-5px_rgba(59,130,246,0.3)] border-blue-500/50"
+                  className="bg-gray-700 border border-gray-600 p-2.5 sm:p-2 rounded text-white sm:col-span-2 shadow-[0_0_15px_-5px_rgba(59,130,246,0.3)] border-blue-500/50"
                   value={editPix}
                   onChange={(e) => setEditPix(e.target.value)}
                 />
@@ -408,21 +408,21 @@ export default function Empresas() {
 
               <input
                 placeholder="Nome / Razão Social"
-                className="bg-gray-700 border border-gray-600 p-2 rounded text-white col-span-2"
+                className="bg-gray-700 border border-gray-600 p-2.5 sm:p-2 rounded text-white sm:col-span-2"
                 value={editRazao}
                 onChange={(e) => setEditRazao(e.target.value)}
               />
 
               <input
                 placeholder="Apelido / Fantasia"
-                className="bg-gray-700 border border-gray-600 p-2 rounded text-white col-span-2"
+                className="bg-gray-700 border border-gray-600 p-2.5 sm:p-2 rounded text-white sm:col-span-2"
                 value={editFantasia}
                 onChange={(e) => setEditFantasia(e.target.value)}
               />
 
               <input
                 placeholder="Cidade"
-                className="bg-gray-700 border border-gray-600 p-2 rounded text-white"
+                className="bg-gray-700 border border-gray-600 p-2.5 sm:p-2 rounded text-white"
                 value={editCidade}
                 onChange={(e) => setEditCidade(e.target.value)}
               />
@@ -430,7 +430,7 @@ export default function Empresas() {
               <input
                 placeholder="UF"
                 maxLength={2}
-                className="bg-gray-700 border border-gray-600 p-2 rounded text-white"
+                className="bg-gray-700 border border-gray-600 p-2.5 sm:p-2 rounded text-white"
                 value={editUf}
                 onChange={(e) => setEditUf(e.target.value)}
               />

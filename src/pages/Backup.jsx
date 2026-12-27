@@ -325,29 +325,29 @@ export default function Backup() {
   // TELA PRINCIPAL DE BACKUP
   // ============================================================
   return (
-    <div className="flex">
+    <div className="flex w-full min-h-screen">
       <Sidebar />
-      <div className="flex-1 bg-gray-900 text-white min-h-screen">
+      <div className="flex-1 min-w-0 bg-gray-900 text-white min-h-screen overflow-x-clip">
         <Header />
 
-        <div className="p-6 max-w-5xl mx-auto">
+        <div className="p-3 sm:p-5 lg:p-6 max-w-5xl mx-auto">
 
           {/* Cabeçalho */}
-          <div className="flex items-center gap-4 mb-8">
-            <div className="text-4xl">⚙️</div>
-            <div>
-              <h1 className="text-3xl font-bold text-emerald-400">Configurações Master</h1>
-              <p className="text-gray-400 text-sm mt-0.5">
+          <div className="flex items-center gap-3 sm:gap-4 mb-5 sm:mb-8">
+            <div className="text-3xl sm:text-4xl shrink-0">⚙️</div>
+            <div className="min-w-0">
+              <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-emerald-400">Configurações Master</h1>
+              <p className="text-gray-400 text-xs sm:text-sm mt-0.5">
                 Backup do sistema e gerenciamento de boletos fixos mensais
               </p>
             </div>
           </div>
 
           {/* Navegação por Abas */}
-          <div className="flex gap-4 border-b border-gray-800 mb-8 pb-px">
+          <div className="flex gap-4 border-b border-gray-800 mb-6 sm:mb-8 pb-px overflow-x-auto">
             <button
               onClick={() => setTabAtiva("backup")}
-              className={`py-3 px-1 font-semibold text-sm border-b-2 transition-all ${
+              className={`py-3 px-1 font-semibold text-sm border-b-2 transition-all whitespace-nowrap shrink-0 ${
                 tabAtiva === "backup"
                   ? "border-emerald-500 text-emerald-400 font-bold"
                   : "border-transparent text-gray-400 hover:text-gray-200"
@@ -357,7 +357,7 @@ export default function Backup() {
             </button>
             <button
               onClick={() => setTabAtiva("boletosFixos")}
-              className={`py-3 px-1 font-semibold text-sm border-b-2 transition-all ${
+              className={`py-3 px-1 font-semibold text-sm border-b-2 transition-all whitespace-nowrap shrink-0 ${
                 tabAtiva === "boletosFixos"
                   ? "border-emerald-500 text-emerald-400 font-bold"
                   : "border-transparent text-gray-400 hover:text-gray-200"
@@ -689,35 +689,26 @@ export default function Backup() {
                       Nenhum boleto fixo cadastrado para monitoramento.
                     </div>
                   ) : (
-                    <div className="overflow-x-auto">
-                      <table className="w-full text-xs">
-                        <thead className="bg-gray-900/50">
-                          <tr>
-                            <th className="px-4 py-3 text-left text-gray-400 uppercase tracking-wide font-semibold">Nome do Aviso</th>
-                            <th className="px-4 py-3 text-left text-gray-400 uppercase tracking-wide font-semibold">Empresa</th>
-                            <th className="px-4 py-3 text-left text-gray-400 uppercase tracking-wide font-semibold">Vencimento</th>
-                            <th className="px-4 py-3 text-left text-gray-400 uppercase tracking-wide font-semibold">Filtro Descrição</th>
-                            <th className="px-4 py-3 text-left text-gray-400 uppercase tracking-wide font-semibold text-center">Status este Mês</th>
-                            <th className="px-4 py-3 text-center text-gray-400 uppercase tracking-wide font-semibold">Ações</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-gray-700/40">
-                          {boletosFixos.map((fixo) => {
-                            const status = statusFixoNoMes(fixo);
-                            const dataVencFixo = formatarVencimentoFixo(fixo.vencimento);
-                            return (
-                              <tr key={fixo.id} className="hover:bg-gray-700/20 transition-colors">
-                                <td className="px-4 py-3 font-semibold text-gray-200">{fixo.nome}</td>
-                                <td className="px-4 py-3 text-gray-300">{fixo.empresaNome}</td>
-                                <td className="px-4 py-3 text-gray-300">{dataVencFixo || "-"}</td>
-                                <td className="px-4 py-3 text-gray-400 italic">{fixo.descricao || "Qualquer"}</td>
-                                <td className="px-4 py-3 text-center">
+                    <>
+                      {/* VISTA MOBILE (CARDS) */}
+                      <div className="md:hidden space-y-2.5">
+                        {boletosFixos.map((fixo) => {
+                          const status = statusFixoNoMes(fixo);
+                          const dataVencFixo = formatarVencimentoFixo(fixo.vencimento);
+                          return (
+                            <div key={fixo.id} className="bg-gray-900/60 p-3 rounded-xl border border-gray-700">
+                              <div className="flex justify-between items-start gap-2 mb-2">
+                                <div className="min-w-0 flex-1">
+                                  <div className="font-bold text-gray-100 text-sm break-words">{fixo.nome}</div>
+                                  <div className="text-xs text-gray-400 truncate mt-0.5">{fixo.empresaNome}</div>
+                                </div>
+                                <div className="shrink-0 text-right">
                                   {status.lancado ? (
-                                    <div className="inline-flex flex-col items-center">
+                                    <div className="inline-flex flex-col items-end">
                                       <span className="bg-green-500/10 text-green-400 border border-green-500/20 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">
                                         Lançado
                                       </span>
-                                      <span className="text-[9px] text-gray-500 mt-0.5">
+                                      <span className="text-[11px] text-gray-400 mt-0.5 tabular-nums">
                                         R$ {formatarReal(status.boleto.valor)}
                                       </span>
                                     </div>
@@ -726,31 +717,98 @@ export default function Backup() {
                                       Pendente
                                     </span>
                                   )}
-                                </td>
-                                <td className="px-4 py-3 text-center">
-                                  <div className="flex gap-2 justify-center">
-                                    <button
-                                      onClick={() => iniciarEdicaoFixo(fixo)}
-                                      className="p-1 text-blue-400 hover:text-blue-300 transition-colors"
-                                      title="Editar"
-                                    >
-                                      ✏️
-                                    </button>
-                                    <button
-                                      onClick={() => handleExcluirFixo(fixo.id)}
-                                      className="p-1 text-red-400 hover:text-red-300 transition-colors"
-                                      title="Excluir"
-                                    >
-                                      🗑️
-                                    </button>
-                                  </div>
-                                </td>
-                              </tr>
-                            );
-                          })}
-                        </tbody>
-                      </table>
-                    </div>
+                                </div>
+                              </div>
+                              <div className="flex justify-between items-center gap-2 pt-2 border-t border-gray-800">
+                                <div className="text-[11px] text-gray-400 min-w-0 truncate">
+                                  {dataVencFixo ? `Venc: ${dataVencFixo}` : "Sem dia"} · {fixo.descricao || "Qualquer"}
+                                </div>
+                                <div className="flex gap-2 shrink-0">
+                                  <button
+                                    onClick={() => iniciarEdicaoFixo(fixo)}
+                                    className="bg-blue-600/20 text-blue-400 border border-blue-500/30 w-9 h-9 rounded-lg flex items-center justify-center"
+                                    title="Editar"
+                                  >
+                                    ✏️
+                                  </button>
+                                  <button
+                                    onClick={() => handleExcluirFixo(fixo.id)}
+                                    className="bg-red-600/20 text-red-400 border border-red-500/30 w-9 h-9 rounded-lg flex items-center justify-center"
+                                    title="Excluir"
+                                  >
+                                    🗑️
+                                  </button>
+                                </div>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      {/* VISTA DESKTOP (TABELA) */}
+                      <div className="hidden md:block overflow-x-auto">
+                        <table className="w-full text-xs">
+                          <thead className="bg-gray-900/50">
+                            <tr>
+                              <th className="px-4 py-3 text-left text-gray-400 uppercase tracking-wide font-semibold">Nome do Aviso</th>
+                              <th className="px-4 py-3 text-left text-gray-400 uppercase tracking-wide font-semibold">Empresa</th>
+                              <th className="px-4 py-3 text-left text-gray-400 uppercase tracking-wide font-semibold">Vencimento</th>
+                              <th className="px-4 py-3 text-left text-gray-400 uppercase tracking-wide font-semibold">Filtro Descrição</th>
+                              <th className="px-4 py-3 text-left text-gray-400 uppercase tracking-wide font-semibold text-center">Status este Mês</th>
+                              <th className="px-4 py-3 text-center text-gray-400 uppercase tracking-wide font-semibold">Ações</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-gray-700/40">
+                            {boletosFixos.map((fixo) => {
+                              const status = statusFixoNoMes(fixo);
+                              const dataVencFixo = formatarVencimentoFixo(fixo.vencimento);
+                              return (
+                                <tr key={fixo.id} className="hover:bg-gray-700/20 transition-colors">
+                                  <td className="px-4 py-3 font-semibold text-gray-200">{fixo.nome}</td>
+                                  <td className="px-4 py-3 text-gray-300">{fixo.empresaNome}</td>
+                                  <td className="px-4 py-3 text-gray-300">{dataVencFixo || "-"}</td>
+                                  <td className="px-4 py-3 text-gray-400 italic">{fixo.descricao || "Qualquer"}</td>
+                                  <td className="px-4 py-3 text-center">
+                                    {status.lancado ? (
+                                      <div className="inline-flex flex-col items-center">
+                                        <span className="bg-green-500/10 text-green-400 border border-green-500/20 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                                          Lançado
+                                        </span>
+                                        <span className="text-[9px] text-gray-500 mt-0.5">
+                                          R$ {formatarReal(status.boleto.valor)}
+                                        </span>
+                                      </div>
+                                    ) : (
+                                      <span className="bg-red-500/10 text-red-400 border border-red-500/20 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                                        Pendente
+                                      </span>
+                                    )}
+                                  </td>
+                                  <td className="px-4 py-3 text-center">
+                                    <div className="flex gap-2 justify-center">
+                                      <button
+                                        onClick={() => iniciarEdicaoFixo(fixo)}
+                                        className="p-1 text-blue-400 hover:text-blue-300 transition-colors"
+                                        title="Editar"
+                                      >
+                                        ✏️
+                                      </button>
+                                      <button
+                                        onClick={() => handleExcluirFixo(fixo.id)}
+                                        className="p-1 text-red-400 hover:text-red-300 transition-colors"
+                                        title="Excluir"
+                                      >
+                                        🗑️
+                                      </button>
+                                    </div>
+                                  </td>
+                                </tr>
+                              );
+                            })}
+                          </tbody>
+                        </table>
+                      </div>
+                    </>
                   )}
                 </div>
               </div>

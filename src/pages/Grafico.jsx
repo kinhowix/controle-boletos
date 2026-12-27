@@ -84,15 +84,15 @@ export default function Grafico() {
 
   return (
     <MainLayout>
-      <h1 className="text-3xl font-bold mb-8 text-blue-400">Somatório Anual</h1>
+      <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-4 sm:mb-8 text-blue-400">Somatório Anual</h1>
 
-      <div className="bg-gray-800 p-8 rounded-2xl shadow-xl border border-gray-700">
-        <div className="flex justify-between items-center mb-6">
+      <div className="bg-gray-800 p-4 sm:p-6 lg:p-8 rounded-2xl shadow-xl border border-gray-700">
+        <div className="flex flex-wrap justify-between items-center gap-3 mb-4 sm:mb-6">
           <div>
-            <h2 className="text-xl text-white font-bold">
+            <h2 className="text-lg sm:text-xl text-white font-bold">
               Despesas por Mês
             </h2>
-            <p className="text-gray-400 text-sm">Divisão entre Fixas e Variáveis</p>
+            <p className="text-gray-400 text-xs sm:text-sm">Divisão entre Fixas e Variáveis</p>
           </div>
           <select
             value={anoFiltro}
@@ -110,71 +110,76 @@ export default function Grafico() {
           </select>
         </div>
 
-        <div className="w-full h-[450px] mt-4">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart 
-              data={dadosGrafico}
-              margin={{ top: 20, right: 10, left: 20, bottom: 0 }}
-            >
-              <XAxis 
-                dataKey="mes" 
-                stroke="#94a3b8" 
-                fontSize={12} 
-                tickLine={false} 
-                axisLine={false}
-              />
-              <YAxis 
-                stroke="#94a3b8" 
-                fontSize={12} 
-                tickLine={false} 
-                axisLine={false}
-                tickFormatter={(value) => `R$ ${value}`}
-              />
-              <Tooltip 
-                content={<CustomTooltip />} 
-                cursor={{ fill: 'rgba(255, 255, 255, 0.03)' }} 
-              />
-              
-              <Bar 
-                dataKey="Fixa" 
-                stackId="a" 
-                fill="#126DEB" 
-                radius={[0, 0, 0, 0]} 
-                name="Fixa"
-              />
-              <Bar 
-                dataKey="Variavel" 
-                stackId="a" 
-                fill="#9333ea" 
-                radius={[6, 6, 0, 0]} 
-                name="Variável"
+        <div className="w-full overflow-x-auto pb-2">
+          <div className="min-w-[600px] lg:min-w-0 h-[320px] sm:h-[400px] lg:h-[450px] mt-2 sm:mt-4">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart 
+                data={dadosGrafico}
+                margin={{ top: 20, right: 10, left: 20, bottom: 0 }}
               >
-                <LabelList
-                  dataKey="total"
-                  position="top"
-                  content={(props) => {
-                    const { x, y, width, value } = props;
-                    if (!value) return null;
-                    return (
-                      <text
-                        x={x + width / 2}
-                        y={y - 10}
-                        fill="#FFFFFF"
-                        textAnchor="middle"
-                        fontSize={11}
-                        fontWeight="bold"
-                      >
-                        R$ {formatarReal(value)}
-                      </text>
-                    );
-                  }}
+                <XAxis 
+                  dataKey="mes" 
+                  stroke="#94a3b8" 
+                  fontSize={12} 
+                  tickLine={false} 
+                  axisLine={false}
                 />
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
+                <YAxis 
+                  stroke="#94a3b8" 
+                  fontSize={12} 
+                  tickLine={false} 
+                  axisLine={false}
+                  tickFormatter={(value) => `R$ ${value}`}
+                />
+                <Tooltip 
+                  content={<CustomTooltip />} 
+                  cursor={{ fill: 'rgba(255, 255, 255, 0.03)' }} 
+                />
+                
+                <Bar 
+                  dataKey="Fixa" 
+                  stackId="a" 
+                  fill="#126DEB" 
+                  radius={[0, 0, 0, 0]} 
+                  name="Fixa"
+                />
+                <Bar 
+                  dataKey="Variavel" 
+                  stackId="a" 
+                  fill="#9333ea" 
+                  radius={[6, 6, 0, 0]} 
+                  name="Variável"
+                >
+                  <LabelList
+                    dataKey="total"
+                    position="top"
+                    content={(props) => {
+                      const { x, y, width, value } = props;
+                      if (!value) return null;
+                      return (
+                        <text
+                          x={x + width / 2}
+                          y={y - 10}
+                          fill="#FFFFFF"
+                          textAnchor="middle"
+                          fontSize={11}
+                          fontWeight="bold"
+                        >
+                          R$ {formatarReal(value)}
+                        </text>
+                      );
+                    }}
+                  />
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
         </div>
+        <p className="lg:hidden text-[11px] text-gray-500 text-center mt-1">
+          ← Arraste para o lado para ver todos os meses →
+        </p>
 
-        <div className="flex justify-center gap-8 mt-6 border-t border-gray-700 pt-6">
+        <div className="flex flex-wrap justify-center gap-4 sm:gap-8 mt-4 sm:mt-6 border-t border-gray-700 pt-4 sm:pt-6">
           <div className="flex items-center gap-2">
             <div className="w-4 h-4 rounded bg-[#126DEB]"></div>
             <span className="text-gray-300 text-sm font-medium">Despesas Fixas</span>

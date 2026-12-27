@@ -352,11 +352,11 @@ export default function NovoBoleto() {
 
   if (role !== "admin") {
     return (
-      <div className="flex">
+      <div className="flex w-full min-h-screen">
         <Sidebar />
-        <div className="flex-1 bg-gray-900 text-white min-h-screen">
+        <div className="flex-1 min-w-0 bg-gray-900 text-white min-h-screen overflow-x-clip">
           <Header />
-          <div className="p-6 flex flex-col items-center justify-center h-[calc(100vh-80px)]">
+          <div className="p-4 sm:p-6 flex flex-col items-center justify-center text-center h-[calc(100vh-80px)]">
             <div className="text-6xl mb-4">🔒</div>
             <h1 className="text-2xl font-bold mb-2">Acesso Restrito</h1>
             <p className="text-gray-400">Você não tem permissão para acessar esta página.</p>
@@ -373,21 +373,21 @@ export default function NovoBoleto() {
   }
 
   return (
-    <div className="flex">
+    <div className="flex w-full min-h-screen">
 
       <Sidebar />
 
-      <div className="flex-1 bg-gray-900 text-white min-h-screen">
+      <div className="flex-1 min-w-0 bg-gray-900 text-white min-h-screen overflow-x-clip">
 
         <Header />
 
-        <div className="p-6">
+        <div className="p-3 sm:p-5 lg:p-6">
 
-          <h1 className="text-2xl font-bold mb-6">
+          <h1 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">
             Novo Boleto
           </h1>
 
-          <div className="bg-gray-800 p-6 rounded-xl shadow">
+          <div className="bg-gray-800 p-4 sm:p-6 rounded-xl shadow">
 
             {/* IMPORTAR XML */}
 
@@ -401,7 +401,7 @@ export default function NovoBoleto() {
                 type="file"
                 accept=".xml"
                 onChange={importarXML}
-                className="bg-gray-700 p-2 rounded"
+                className="bg-gray-700 p-2 rounded w-full text-xs sm:text-sm text-gray-300"
               />
 
             </div>
@@ -411,7 +411,7 @@ export default function NovoBoleto() {
               <label className="block mb-3 text-xs font-bold text-gray-400 uppercase tracking-widest">
                 Classificação da Despesa
               </label>
-              <div className="flex gap-4">
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                 <label className={`flex items-center gap-3 cursor-pointer p-3 rounded-lg border transition-all flex-1 ${
                   tipoDespesa === "Fixa" 
                     ? "bg-blue-600/20 border-blue-500 text-white shadow-[0_0_15px_-5px_rgba(59,130,246,0.5)]" 
@@ -531,11 +531,11 @@ export default function NovoBoleto() {
 
             {/* NOVA EMPRESA */}
 
-            <div className="flex gap-2 mb-6">
+            <div className="flex flex-col sm:flex-row gap-2 mb-6">
 
               <input
                 placeholder="Cadastrar nova empresa"
-                className="bg-gray-700 p-2 rounded w-full"
+                className="bg-gray-700 p-2.5 sm:p-2 rounded w-full"
                 value={novaEmpresa}
                 onChange={(e) =>
                   setNovaEmpresa(e.target.value)
@@ -544,7 +544,7 @@ export default function NovoBoleto() {
 
               <button
                 onClick={criarEmpresaManual}
-                className="bg-blue-600 px-4 rounded"
+                className="bg-blue-600 hover:bg-blue-700 px-4 py-2.5 sm:py-2 rounded font-medium shrink-0"
               >
                 Criar
               </button>
@@ -681,12 +681,12 @@ export default function NovoBoleto() {
 
             </div>
 
-            <div className="mt-6 flex gap-4">
+            <div className="mt-6 flex flex-col sm:flex-row gap-3 sm:gap-4">
 
               <button
                 onClick={salvar}
                 disabled={salvando}
-                className={`px-4 py-2 rounded text-white font-semibold transition ${
+                className={`w-full sm:w-auto px-5 py-2.5 sm:py-2 rounded text-white font-semibold transition ${
                   salvando ? "bg-gray-500 cursor-not-allowed" : "bg-green-600 hover:bg-green-700"
                 }`}
               >
@@ -695,7 +695,7 @@ export default function NovoBoleto() {
 
               <button
                 onClick={() => navigate("/")}
-                className="bg-gray-600 px-4 py-2 rounded"
+                className="w-full sm:w-auto bg-gray-600 hover:bg-gray-700 px-5 py-2.5 sm:py-2 rounded font-medium"
               >
                 Voltar
               </button>

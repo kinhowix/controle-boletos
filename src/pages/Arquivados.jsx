@@ -151,27 +151,27 @@ export default function Arquivados() {
 
   return (
 
-    <div className="flex">
+    <div className="flex w-full min-h-screen">
 
       <Sidebar />
 
-      <div className="flex-1 bg-gray-900 text-white min-h-screen">
+      <div className="flex-1 min-w-0 bg-gray-900 text-white min-h-screen overflow-x-clip">
 
         <Header />
 
-        <div className="p-6">
+        <div className="p-3 sm:p-5 lg:p-6">
 
           {/* TOPO */}
 
-          <div className="flex justify-between mb-6">
+          <div className="flex justify-between items-center gap-3 mb-4 sm:mb-6">
 
-            <h1 className="text-2xl font-bold">
+            <h1 className="text-xl sm:text-2xl font-bold truncate">
               Boletos Arquivados
             </h1>
 
             <button
               onClick={sair}
-              className="bg-red-600 px-4 py-2 rounded"
+              className="bg-red-600 hover:bg-red-700 px-3 sm:px-4 py-2 rounded-lg text-sm font-medium shrink-0"
             >
               Sair
             </button>
@@ -180,14 +180,14 @@ export default function Arquivados() {
 
           {/* FILTROS */}
 
-          <div className="bg-gray-800 p-4 rounded-xl mb-6 flex flex-wrap gap-4 shadow-sm border border-gray-700">
+          <div className="bg-gray-800 p-3 sm:p-4 rounded-xl mb-4 sm:mb-6 grid grid-cols-2 lg:flex lg:flex-wrap gap-2.5 lg:gap-4 shadow-sm border border-gray-700">
 
             <select
               value={anoFiltro}
               onChange={(e) =>
                 setAnoFiltro(e.target.value)
               }
-              className="bg-gray-700 p-2 rounded text-sm flex-1 min-w-[120px]"
+              className="w-full bg-gray-700 p-2 rounded text-base lg:text-sm lg:flex-1 lg:min-w-[120px] border border-gray-600"
             >
               <option value="">Todos os anos</option>
               {Array.from({ length: 15 }).map((_, i) => {
@@ -205,7 +205,7 @@ export default function Arquivados() {
               onChange={(e) =>
                 setMesFiltro(e.target.value)
               }
-              className="bg-gray-700 p-2 rounded text-sm flex-1 min-w-[120px]"
+              className="w-full bg-gray-700 p-2 rounded text-base lg:text-sm lg:flex-1 lg:min-w-[120px] border border-gray-600"
             >
 
               <option value="">
@@ -232,43 +232,48 @@ export default function Arquivados() {
               onChange={(e) =>
                 setEmpresaFiltro(e.target.value)
               }
-              className="bg-gray-700 p-2 rounded text-sm flex-1 min-w-[200px]"
+              className="w-full col-span-2 lg:col-span-1 bg-gray-700 p-2 rounded text-base lg:text-sm lg:flex-1 lg:min-w-[200px] border border-gray-600"
             />
 
           </div>
 
           {/* TABELA ARQUIVADOS */}
 
-          <div className="bg-gray-800 p-4 md:p-6 rounded-xl shadow-lg border border-gray-700">
-            <h2 className="text-xl font-bold mb-4 text-blue-400">Boletos Arquivados</h2>
+          <div className="bg-gray-800 p-3 sm:p-4 md:p-6 rounded-xl shadow-lg border border-gray-700">
+            <div className="flex items-center justify-between gap-2 mb-3 sm:mb-4">
+              <h2 className="text-base sm:text-lg lg:text-xl font-bold text-blue-400">Boletos Arquivados</h2>
+              <span className="lg:hidden bg-blue-500/15 text-blue-300 border border-blue-500/30 px-2.5 py-0.5 rounded-full text-xs font-bold shrink-0">
+                {arquivados.length}
+              </span>
+            </div>
 
             {/* VISTA MOBILE (CASCATA) */}
-            <div className="lg:hidden space-y-3 max-h-[400px] overflow-y-auto pr-2 scrollbar-thin">
+            <div className="lg:hidden space-y-2.5">
               {arquivados.map((b) => {
                 const dataVenc = converterData(b.vencimento);
                 return (
-                  <div key={b.id} className="bg-gray-900/40 p-3 rounded-lg border border-gray-700">
-                    <div className="flex justify-between items-start mb-2 gap-2">
+                  <div key={b.id} className="bg-gray-900/60 p-3 rounded-xl border border-gray-700">
+                    <div className="flex justify-between items-start mb-2.5 gap-2.5">
                       <div className="flex-1 min-w-0">
-                        <div className="font-bold text-gray-100 truncate text-sm">{b.empresa}</div>
-                        <div className="text-[10px] text-gray-500">Venc: {dataVenc ? dataVenc.toLocaleDateString() : ""}</div>
+                        <div className="font-bold text-gray-100 text-sm leading-snug break-words">{b.empresa}</div>
+                        <div className="text-xs text-gray-400 mt-0.5">Venc: {dataVenc ? dataVenc.toLocaleDateString() : ""}</div>
                       </div>
-                      <div className="text-right">
-                        <div className="font-bold text-blue-400 text-sm">R$ {formatarReal(b.valorPago || b.valor)}</div>
-                        <div className="text-[10px] text-gray-400">Pago em: {b.dataPagamento ? new Date(b.dataPagamento + "T12:00:00").toLocaleDateString() : "-"}</div>
+                      <div className="text-right shrink-0">
+                        <div className="font-bold text-blue-400 text-sm whitespace-nowrap tabular-nums">R$ {formatarReal(b.valorPago || b.valor)}</div>
+                        <div className="text-[11px] text-gray-400 whitespace-nowrap mt-0.5">Pago: {b.dataPagamento ? new Date(b.dataPagamento + "T12:00:00").toLocaleDateString() : "-"}</div>
                       </div>
                     </div>
 
-                    <div className="flex justify-between items-center pt-2 border-t border-gray-800">
-                      <div className="flex flex-col">
-                        <span className="text-gray-400 text-[10px]">Banco: {b.banco || "-"}</span>
-                        <span className="text-gray-500 text-[9px]">NF: {b.numeroNF || "-"}</span>
+                    <div className="flex justify-between items-center gap-2 pt-2.5 border-t border-gray-800">
+                      <div className="flex flex-col min-w-0">
+                        <span className="text-gray-300 text-xs truncate">Banco: {b.banco || "-"}</span>
+                        <span className="text-gray-400 text-[11px] truncate">NF: {b.numeroNF || "-"}</span>
                       </div>
 
-                      <div className="flex gap-1.5 flex-wrap justify-end">
+                      <div className="flex gap-1.5 flex-wrap justify-end shrink-0">
                         <button
                           onClick={() => desarquivar(b)}
-                          className="bg-blue-600 hover:bg-blue-700 w-8 h-8 flex items-center justify-center rounded text-xs font-medium text-white"
+                          className="bg-blue-600 hover:bg-blue-700 active:scale-95 transition-transform w-9 h-9 flex items-center justify-center rounded-lg text-sm font-medium text-white"
                           title="Desarquivar"
                         >
                           📤
@@ -276,10 +281,10 @@ export default function Arquivados() {
                         
                         {role === "admin" && (
                           <>
-                            <button onClick={() => abrirEditar(b)} className="bg-blue-600 hover:bg-blue-700 w-8 h-8 flex items-center justify-center rounded text-xs font-medium text-white" title="Editar">✏</button>
+                            <button onClick={() => abrirEditar(b)} className="bg-blue-600 hover:bg-blue-700 active:scale-95 transition-transform w-9 h-9 flex items-center justify-center rounded-lg text-sm font-medium text-white" title="Editar">✏</button>
                             <button 
                               onClick={() => excluir(b)} 
-                              className="bg-red-600 hover:bg-red-700 w-8 h-8 flex items-center justify-center rounded text-xs font-medium text-white"
+                              className="bg-red-600 hover:bg-red-700 active:scale-95 transition-transform w-9 h-9 flex items-center justify-center rounded-lg text-sm font-medium text-white"
                               title="Excluir"
                             >
                               🗑
@@ -287,7 +292,7 @@ export default function Arquivados() {
                           </>
                         )}
 
-                        <button onClick={() => abrirBoleto(b)} className="bg-purple-600 hover:bg-purple-700 w-8 h-8 flex items-center justify-center rounded text-xs font-medium text-white" title="Visualizar">📄</button>
+                        <button onClick={() => abrirBoleto(b)} className="bg-purple-600 hover:bg-purple-700 active:scale-95 transition-transform w-9 h-9 flex items-center justify-center rounded-lg text-sm font-medium text-white" title="Visualizar">📄</button>
                       </div>
                     </div>
                   </div>
@@ -376,11 +381,11 @@ export default function Arquivados() {
 
       {modalEditar && (
 
-        <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center z-50 p-3 sm:p-4">
 
-          <div className="bg-gray-800 p-6 rounded-xl w-96">
+          <div className="bg-gray-800 p-4 sm:p-6 rounded-xl w-full max-w-md max-h-[90vh] overflow-y-auto border border-gray-700 shadow-2xl">
 
-            <h2 className="text-xl mb-4 font-bold text-yellow-400">
+            <h2 className="text-lg sm:text-xl mb-4 font-bold text-yellow-400">
               Editar boleto
             </h2>
 
@@ -459,11 +464,11 @@ export default function Arquivados() {
 
       {modalBoleto && (
 
-        <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center z-50 p-3 sm:p-4">
 
-          <div className="bg-gray-800 p-6 rounded-xl w-96">
+          <div className="bg-gray-800 p-4 sm:p-6 rounded-xl w-full max-w-md max-h-[90vh] overflow-y-auto border border-gray-700 shadow-2xl">
 
-            <h2 className="text-xl mb-4 font-bold text-yellow-400">
+            <h2 className="text-lg sm:text-xl mb-4 font-bold text-yellow-400">
               Boleto
             </h2>
 

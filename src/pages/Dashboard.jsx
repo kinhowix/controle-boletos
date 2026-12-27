@@ -209,6 +209,22 @@ export default function Dashboard() {
 
 
   function focarInputEmpresa() {
+    if (typeof window === "undefined") return;
+    const isDesktop =
+      window.innerWidth >= 1024 &&
+      !window.matchMedia("(pointer: coarse)").matches;
+    if (!isDesktop) return;
+    if (
+      modalEditar ||
+      modalBoleto ||
+      modalBaixa ||
+      showAvisoVencimento ||
+      showAvisoNotas ||
+      showAvisoBoletosFixos
+    ) {
+      return;
+    }
+
     setTimeout(() => {
       inputEmpresaRef.current?.focus();
     }, 0);
@@ -493,41 +509,41 @@ export default function Dashboard() {
 
   return (
 
-    <div className="flex">
+    <div className="flex w-full min-h-screen">
 
       <Sidebar />
 
-      <div className="flex-1 bg-gray-900 text-white min-h-screen">
+      <div className="flex-1 min-w-0 bg-gray-900 text-white min-h-screen overflow-x-clip">
 
         <Header />
 
-        <div className="p-2">
+        <div className="p-2.5 sm:p-3 lg:p-2">
 
 
 
           {/* RESUMO E FILTROS */}
-          <div className="flex flex-col lg:flex-row gap-4 mb-2 items-stretch">
+          <div className="flex flex-col lg:flex-row gap-2.5 lg:gap-4 mb-3 lg:mb-2 items-stretch">
 
             {/* RESUMO */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 flex-1">
+            <div className="grid grid-cols-3 gap-2 sm:gap-3 flex-1">
 
-              <div className="bg-gray-800 p-3 rounded-lg border border-gray-700 shadow-sm flex flex-col justify-center">
-                <span className="text-gray-400 text-[10px] font-bold uppercase tracking-wider mb-1">Pago</span>
-                <div className="text-green-400 text-lg font-bold truncate">
+              <div className="bg-gray-800 p-2 sm:p-3 rounded-lg border border-gray-700 shadow-sm flex flex-col justify-center min-w-0">
+                <span className="text-gray-400 text-[10px] font-bold uppercase tracking-wider mb-0.5 sm:mb-1">Pago</span>
+                <div className="text-green-400 text-[11px] sm:text-base lg:text-lg font-bold tabular-nums leading-tight break-words lg:truncate">
                   R$ {formatarReal(totalPago)}
                 </div>
               </div>
 
-              <div className="bg-gray-800 p-3 rounded-lg border border-gray-700 shadow-sm flex flex-col justify-center">
-                <span className="text-gray-400 text-[10px] font-bold uppercase tracking-wider mb-1">Pendente</span>
-                <div className="text-yellow-400 text-lg font-bold truncate">
+              <div className="bg-gray-800 p-2 sm:p-3 rounded-lg border border-gray-700 shadow-sm flex flex-col justify-center min-w-0">
+                <span className="text-gray-400 text-[10px] font-bold uppercase tracking-wider mb-0.5 sm:mb-1">Pendente</span>
+                <div className="text-yellow-400 text-[11px] sm:text-base lg:text-lg font-bold tabular-nums leading-tight break-words lg:truncate">
                   R$ {formatarReal(totalPendente)}
                 </div>
               </div>
 
-              <div className="bg-gray-800 p-3 rounded-lg border border-gray-700 shadow-sm flex flex-col justify-center">
-                <span className="text-gray-400 text-[10px] font-bold uppercase tracking-wider mb-1">Vencido</span>
-                <div className="text-red-400 text-lg font-bold truncate">
+              <div className="bg-gray-800 p-2 sm:p-3 rounded-lg border border-gray-700 shadow-sm flex flex-col justify-center min-w-0">
+                <span className="text-gray-400 text-[10px] font-bold uppercase tracking-wider mb-0.5 sm:mb-1">Vencido</span>
+                <div className="text-red-400 text-[11px] sm:text-base lg:text-lg font-bold tabular-nums leading-tight break-words lg:truncate">
                   R$ {formatarReal(totalVencido)}
                 </div>
               </div>
@@ -535,14 +551,14 @@ export default function Dashboard() {
             </div>
 
             {/* FILTROS */}
-            <div className="bg-gray-800 p-3 rounded-lg flex flex-wrap md:flex-nowrap items-end gap-3 border border-gray-700 shadow-sm">
+            <div className="bg-gray-800 p-2.5 sm:p-3 rounded-lg grid grid-cols-2 lg:flex lg:flex-nowrap lg:items-end gap-2 sm:gap-3 border border-gray-700 shadow-sm">
 
-              <div className="flex flex-col">
-                <span className="text-gray-500 text-[10px] font-bold uppercase mb-1 ml-1">Ano</span>
+              <div className="flex flex-col min-w-0">
+                <span className="text-gray-400 lg:text-gray-500 text-[10px] font-bold uppercase mb-1 ml-1">Ano</span>
                 <select
                   value={anoFiltro}
                   onChange={(e) => setAnoFiltro(e.target.value)}
-                  className="bg-gray-700 p-1.5 rounded text-xs border border-gray-600 focus:border-blue-500 outline-none"
+                  className="w-full bg-gray-700 p-2 lg:p-1.5 rounded text-base lg:text-xs border border-gray-600 focus:border-blue-500 outline-none"
                 >
                   <option value="">Todos</option>
                   {Array.from({ length: 15 }).map((_, i) => {
@@ -556,12 +572,12 @@ export default function Dashboard() {
                 </select>
               </div>
 
-              <div className="flex flex-col">
-                <span className="text-gray-500 text-[10px] font-bold uppercase mb-1 ml-1">Mês</span>
+              <div className="flex flex-col min-w-0">
+                <span className="text-gray-400 lg:text-gray-500 text-[10px] font-bold uppercase mb-1 ml-1">Mês</span>
                 <select
                   value={mesFiltro}
                   onChange={(e) => setMesFiltro(e.target.value)}
-                  className="bg-gray-700 p-1.5 rounded text-xs border border-gray-600 focus:border-blue-500 outline-none"
+                  className="w-full bg-gray-700 p-2 lg:p-1.5 rounded text-base lg:text-xs border border-gray-600 focus:border-blue-500 outline-none"
                 >
                   <option value="">Todos</option>
                   {[
@@ -576,14 +592,14 @@ export default function Dashboard() {
                 </select>
               </div>
 
-              <div className="flex flex-col flex-1 min-w-[150px]">
-                <span className="text-gray-500 text-[10px] font-bold uppercase mb-1 ml-1">Empresa</span>
+              <div className="flex flex-col col-span-2 lg:flex-1 lg:min-w-[150px]">
+                <span className="text-gray-400 lg:text-gray-500 text-[10px] font-bold uppercase mb-1 ml-1">Empresa</span>
                 <input
                   ref={inputEmpresaRef}
                   placeholder="Pesquisar..."
                   value={empresaFiltro}
                   onChange={(e) => setEmpresaFiltro(e.target.value)}
-                  className="bg-gray-700 p-1.5 rounded text-xs border border-gray-600 focus:border-blue-500 outline-none w-full"
+                  className="bg-gray-700 p-2 lg:p-1.5 rounded text-base lg:text-xs border border-gray-600 focus:border-blue-500 outline-none w-full"
                 />
               </div>
 
@@ -593,44 +609,51 @@ export default function Dashboard() {
 
           {/* TABELA PENDENTES */}
 
-          <div className="bg-gray-800 p-4 rounded-xl mb-1">
-            <h2 className="text-xl font-bold mb-4 text-yellow-400">Boletos Pendentes / Vencidos</h2>
+          <div className="bg-gray-800 p-3 lg:p-4 rounded-xl mb-3 lg:mb-1 border border-gray-700/60 lg:border-0">
+            <div className="flex items-center justify-between gap-2 mb-3 lg:mb-4">
+              <h2 className="text-base sm:text-lg lg:text-xl font-bold text-yellow-400">Boletos Pendentes / Vencidos</h2>
+              <span className="lg:hidden bg-yellow-500/15 text-yellow-300 border border-yellow-500/30 px-2.5 py-0.5 rounded-full text-xs font-bold shrink-0">
+                {pendentesEVencidos.length}
+              </span>
+            </div>
             
             {/* VISTA MOBILE (CASCATA) */}
-            <div className="lg:hidden space-y-3 max-h-[400px] overflow-y-auto pr-2 scrollbar-thin">
+            <div className="lg:hidden space-y-2.5">
               {pendentesEVencidos.map((b) => {
                 const data = converterData(b.vencimento);
                 const isVencido = data && data < hoje;
 
                 return (
-                  <div key={b.id} className="bg-gray-900/40 p-3 rounded-lg border border-gray-700 shadow-sm">
-                    <div className="flex justify-between items-start mb-2 gap-2">
+                  <div key={b.id} className="bg-gray-900/60 p-3 rounded-xl border border-gray-700/80 shadow-sm">
+                    <div className="flex justify-between items-start mb-2.5 gap-2.5">
                       <div className="flex-1 min-w-0">
-                        <div className="font-bold text-gray-100 truncate text-sm">{b.empresa}</div>
-                        <div className="text-[10px] text-gray-500 truncate">
-                          {b.descricao && !b.descricao.startsWith("Fatura NF") ? b.descricao : "-"}
-                        </div>
+                        <div className="font-bold text-gray-100 text-sm leading-snug break-words">{b.empresa}</div>
+                        {b.descricao && !b.descricao.startsWith("Fatura NF") && (
+                          <div className="text-xs text-gray-400 truncate mt-0.5">
+                            {b.descricao}
+                          </div>
+                        )}
                       </div>
-                      <div className="text-right">
-                        <div className="font-bold text-yellow-400 text-sm">R$ {formatarReal(b.valor)}</div>
-                        <div className="text-[10px] text-gray-400">{data ? data.toLocaleDateString() : ""}</div>
+                      <div className="text-right shrink-0">
+                        <div className="font-bold text-yellow-400 text-sm whitespace-nowrap tabular-nums">R$ {formatarReal(b.valor)}</div>
+                        <div className="text-xs text-gray-400 whitespace-nowrap mt-0.5">{data ? data.toLocaleDateString() : ""}</div>
                       </div>
                     </div>
                     
-                    <div className="flex justify-between items-center pt-2 border-t border-gray-800">
-                      <div className="flex flex-col">
+                    <div className="flex justify-between items-center gap-2 pt-2.5 border-t border-gray-800">
+                      <div className="flex flex-col items-start gap-0.5 min-w-0">
                         {isVencido ? (
-                          <span className="text-red-400 text-[10px] font-bold uppercase">Vencido</span>
+                          <span className="bg-red-500/15 text-red-400 border border-red-500/30 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide">Vencido</span>
                         ) : (
-                          <span className="text-yellow-400 text-[10px] font-bold uppercase">Pendente</span>
+                          <span className="bg-yellow-500/15 text-yellow-400 border border-yellow-500/30 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide">Pendente</span>
                         )}
-                        <span className="text-gray-500 text-[9px]">NF: {b.numeroNF || "-"}</span>
+                        <span className="text-gray-400 text-[11px] truncate max-w-[130px]">NF: {b.numeroNF || "-"}</span>
                       </div>
                       
-                      <div className="flex gap-1.5 flex-wrap justify-end">
+                      <div className="flex gap-1.5 flex-wrap justify-end shrink-0">
                         <button
                           onClick={() => iniciarBaixa(b)}
-                          className="bg-green-600 hover:bg-green-700 w-8 h-8 flex items-center justify-center rounded text-xs font-medium text-white shadow-sm"
+                          className="bg-green-600 hover:bg-green-700 active:scale-95 transition-transform w-9 h-9 flex items-center justify-center rounded-lg text-sm font-medium text-white shadow-sm"
                           title="Dar baixa"
                         >
                           ✔
@@ -640,29 +663,29 @@ export default function Dashboard() {
                           <>
                             <button
                               onClick={() => abrirEditar(b)}
-                              className="bg-blue-600 hover:bg-blue-700 w-8 h-8 flex items-center justify-center rounded text-xs font-medium text-white shadow-sm"
+                              className="bg-blue-600 hover:bg-blue-700 active:scale-95 transition-transform w-9 h-9 flex items-center justify-center rounded-lg text-sm font-medium text-white shadow-sm"
                               title="Editar"
                             >
                               ✏
                             </button>
                             <button
                               onClick={() => excluir(b)}
-                              className="bg-red-600 hover:bg-red-700 w-8 h-8 flex items-center justify-center rounded text-xs font-medium text-white shadow-sm"
+                              className="bg-red-600 hover:bg-red-700 active:scale-95 transition-transform w-9 h-9 flex items-center justify-center rounded-lg text-sm font-medium text-white shadow-sm"
                               title="Excluir"
                             >
                               🗑
                             </button>
                           </>
                         )}
-                        <button onClick={() => abrirBoleto(b)} className="bg-purple-600 hover:bg-purple-700 w-8 h-8 flex items-center justify-center rounded text-xs font-medium text-white shadow-sm" title="Visualizar">📄</button>
+                        <button onClick={() => abrirBoleto(b)} className="bg-purple-600 hover:bg-purple-700 active:scale-95 transition-transform w-9 h-9 flex items-center justify-center rounded-lg text-sm font-medium text-white shadow-sm" title="Visualizar">📄</button>
                         
                         {role === "admin" && (
                           <button
                             onClick={() => enviarWhatsApp(b)}
-                            className="bg-green-500 hover:bg-green-600 w-8 h-8 flex items-center justify-center rounded text-xs font-medium text-white shadow-sm"
+                            className="bg-green-500 hover:bg-green-600 active:scale-95 transition-transform w-9 h-9 flex items-center justify-center rounded-lg text-sm font-medium text-white shadow-sm"
                             title="WhatsApp"
                           >
-                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16">
                               <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/>
                             </svg>
                           </button>
@@ -773,55 +796,62 @@ export default function Dashboard() {
 
           {/* TABELA PAGOS */}
 
-          <div className="bg-gray-800 p-6 rounded-xl">
-            <h2 className="text-xl font-bold mb-4 text-green-400">Histórico de Pagamentos</h2>
+          <div className="bg-gray-800 p-3 lg:p-6 rounded-xl border border-gray-700/60 lg:border-0">
+            <div className="flex items-center justify-between gap-2 mb-3 lg:mb-4">
+              <h2 className="text-base sm:text-lg lg:text-xl font-bold text-green-400">Histórico de Pagamentos</h2>
+              <span className="lg:hidden bg-green-500/15 text-green-300 border border-green-500/30 px-2.5 py-0.5 rounded-full text-xs font-bold shrink-0">
+                {pagos.length}
+              </span>
+            </div>
 
             {/* VISTA MOBILE (CASCATA) */}
-            <div className="lg:hidden space-y-3 max-h-[400px] overflow-y-auto pr-2 scrollbar-thin">
+            <div className="lg:hidden space-y-2.5">
               {pagos.map((b) => {
                 const dataVenc = converterData(b.vencimento);
                 return (
-                  <div key={b.id} className="bg-gray-900/40 p-3 rounded-lg border border-gray-700 shadow-sm">
-                    <div className="flex justify-between items-start mb-2 gap-2">
+                  <div key={b.id} className="bg-gray-900/60 p-3 rounded-xl border border-gray-700/80 shadow-sm">
+                    <div className="flex justify-between items-start mb-2.5 gap-2.5">
                       <div className="flex-1 min-w-0">
-                        <div className="font-bold text-gray-100 truncate text-sm">{b.empresa}</div>
-                        <div className="text-[10px] text-gray-500 truncate">
-                          {b.descricao && !b.descricao.startsWith("Fatura NF") ? b.descricao : "-"}
-                        </div>
+                        <div className="font-bold text-gray-100 text-sm leading-snug break-words">{b.empresa}</div>
+                        {b.descricao && !b.descricao.startsWith("Fatura NF") && (
+                          <div className="text-xs text-gray-400 truncate mt-0.5">
+                            {b.descricao}
+                          </div>
+                        )}
                       </div>
-                      <div className="text-right">
-                        <div className="font-bold text-green-400 text-sm">R$ {formatarReal(b.valorPago || b.valor)}</div>
-                        <div className="text-[10px] text-gray-400">Pago em: {b.dataPagamento ? new Date(b.dataPagamento + "T12:00:00").toLocaleDateString() : "-"}</div>
+                      <div className="text-right shrink-0">
+                        <div className="font-bold text-green-400 text-sm whitespace-nowrap tabular-nums">R$ {formatarReal(b.valorPago || b.valor)}</div>
+                        <div className="text-[11px] text-gray-400 whitespace-nowrap mt-0.5">Pago: {b.dataPagamento ? new Date(b.dataPagamento + "T12:00:00").toLocaleDateString() : "-"}</div>
                       </div>
                     </div>
 
-                    <div className="flex justify-between items-center pt-2 border-t border-gray-800">
-                      <div className="flex flex-col">
-                        <span className="text-gray-400 text-[10px]">Banco: {b.banco || "-"}</span>
-                        <span className="text-gray-500 text-[9px]">Venc: {dataVenc ? dataVenc.toLocaleDateString() : ""} | NF: {b.numeroNF || "-"}</span>
+                    <div className="flex justify-between items-center gap-2 pt-2.5 border-t border-gray-800">
+                      <div className="flex flex-col min-w-0">
+                        <span className="text-gray-300 text-xs truncate">Banco: {b.banco || "-"}</span>
+                        <span className="text-gray-400 text-[11px] truncate">Venc: {dataVenc ? dataVenc.toLocaleDateString() : ""} | NF: {b.numeroNF || "-"}</span>
                       </div>
 
-                      <div className="flex gap-1.5 flex-wrap justify-end">
+                      <div className="flex gap-1.5 flex-wrap justify-end shrink-0">
                         <button
                           onClick={() => iniciarBaixa(b)}
-                          className="bg-yellow-600 hover:bg-yellow-700 w-8 h-8 flex items-center justify-center rounded text-xs font-medium text-white"
+                          className="bg-yellow-600 hover:bg-yellow-700 active:scale-95 transition-transform w-9 h-9 flex items-center justify-center rounded-lg text-sm font-medium text-white"
                           title="Desmarcar pago"
                         >
                           ↩
                         </button>
                         <button
                           onClick={() => arquivar(b)}
-                          className="bg-gray-600 hover:bg-gray-700 w-8 h-8 flex items-center justify-center rounded text-xs font-medium text-white"
+                          className="bg-gray-600 hover:bg-gray-700 active:scale-95 transition-transform w-9 h-9 flex items-center justify-center rounded-lg text-sm font-medium text-white"
                           title="Arquivar"
                         >
                           📁
                         </button>
-                        <button onClick={() => abrirBoleto(b)} className="bg-purple-600 hover:bg-purple-700 w-8 h-8 flex items-center justify-center rounded text-xs font-medium text-white" title="Visualizar">📄</button>
+                        <button onClick={() => abrirBoleto(b)} className="bg-purple-600 hover:bg-purple-700 active:scale-95 transition-transform w-9 h-9 flex items-center justify-center rounded-lg text-sm font-medium text-white" title="Visualizar">📄</button>
                         
                         {role === "admin" && (
                           <button
                             onClick={() => excluir(b)}
-                            className="bg-red-600 hover:bg-red-700 w-8 h-8 flex items-center justify-center rounded text-xs font-medium text-white"
+                            className="bg-red-600 hover:bg-red-700 active:scale-95 transition-transform w-9 h-9 flex items-center justify-center rounded-lg text-sm font-medium text-white"
                             title="Excluir"
                           >
                             🗑
@@ -918,11 +948,11 @@ export default function Dashboard() {
 
       {modalEditar && (
 
-        <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center z-50 p-3 sm:p-4">
 
-          <div className="bg-gray-800 p-6 rounded-xl w-96">
+          <div className="bg-gray-800 p-4 sm:p-6 rounded-xl w-full max-w-md max-h-[90vh] overflow-y-auto border border-gray-700 shadow-2xl">
 
-            <h2 className="text-xl mb-4 font-bold text-yellow-400">
+            <h2 className="text-lg sm:text-xl mb-4 font-bold text-yellow-400">
               Editar boleto
             </h2>
 
@@ -1258,11 +1288,11 @@ export default function Dashboard() {
 
       {modalBoleto && (
 
-        <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center z-50 p-3 sm:p-4">
 
-          <div className="bg-gray-800 p-6 rounded-xl w-96">
+          <div className="bg-gray-800 p-4 sm:p-6 rounded-xl w-full max-w-md max-h-[90vh] overflow-y-auto border border-gray-700 shadow-2xl">
 
-            <h2 className="text-xl mb-4 font-bold text-yellow-400">
+            <h2 className="text-lg sm:text-xl mb-4 font-bold text-yellow-400">
               Boleto Pendente
             </h2>
 
@@ -1354,9 +1384,9 @@ export default function Dashboard() {
       {/* MODAL BAIXA (PAGAMENTO) */}
 
       {modalBaixa && (
-        <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50">
-          <div className="bg-gray-800 p-6 rounded-xl w-96">
-            <h2 className="text-xl mb-4 font-bold text-green-400">Dar Baixa no Boleto</h2>
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center z-50 p-3 sm:p-4">
+          <div className="bg-gray-800 p-4 sm:p-6 rounded-xl w-full max-w-md max-h-[90vh] overflow-y-auto border border-gray-700 shadow-2xl">
+            <h2 className="text-lg sm:text-xl mb-4 font-bold text-green-400">Dar Baixa no Boleto</h2>
 
             <label className="block text-gray-400 text-sm mb-1">Data de Pagamento</label>
             <input
