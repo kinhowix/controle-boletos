@@ -589,43 +589,43 @@ export default function Notas() {
 
     <MainLayout>
 
-      <h1 className="text-2xl font-semibold mb-6">
+      <h1 className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6">
         Notas Fiscais
       </h1>
 
       {/* IMPORTAR XML E CÓDIGO DE BARRAS */}
 
-      <div className="bg-gray-800 p-4 rounded-xl mb-6 flex items-center gap-4">
+      <div className="bg-gray-800 p-3 sm:p-4 rounded-xl mb-4 sm:mb-6 flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-4 border border-gray-700/60">
 
-        <div>
-          <label className="block text-sm text-gray-400 mb-1">Importar XML</label>
+        <div className="w-full lg:w-auto min-w-0">
+          <label className="block text-xs sm:text-sm text-gray-400 mb-1">Importar XML</label>
           <input
             type="file"
             accept=".xml"
             onChange={importarXML}
-            className="bg-gray-700 p-2 rounded text-white"
+            className="bg-gray-700 p-2 rounded text-white w-full text-xs sm:text-sm"
           />
         </div>
 
-        <div className="text-gray-400">ou</div>
+        <div className="hidden lg:block text-gray-400">ou</div>
 
-        <div>
-          <label className="block text-sm text-gray-400 mb-1">Leitor de Código de Barras (NF-e)</label>
+        <div className="w-full lg:w-auto">
+          <label className="block text-xs sm:text-sm text-gray-400 mb-1">Leitor de Código de Barras (NF-e)</label>
           <button
             onClick={() => setModalBarcode(true)}
-            className="bg-blue-600 px-4 py-2 rounded text-white font-medium"
+            className="w-full lg:w-auto bg-blue-600 hover:bg-blue-700 px-4 py-2.5 lg:py-2 rounded text-white font-medium text-sm"
           >
             Escanear Código de Barras
           </button>
         </div>
 
-        <div className="text-gray-400">ou</div>
+        <div className="hidden lg:block text-gray-400">ou</div>
 
-        <div>
-          <label className="block text-sm text-gray-400 mb-1">Lançamento Manual</label>
+        <div className="w-full lg:w-auto">
+          <label className="block text-xs sm:text-sm text-gray-400 mb-1">Lançamento Manual</label>
           <button
             onClick={() => setModalManual(true)}
-            className="bg-purple-600 px-4 py-2 rounded text-white font-medium"
+            className="w-full lg:w-auto bg-purple-600 hover:bg-purple-700 px-4 py-2.5 lg:py-2 rounded text-white font-medium text-sm"
           >
             Adicionar Manualmente
           </button>
@@ -635,12 +635,12 @@ export default function Notas() {
 
       {/* FILTRO */}
 
-      <div className="bg-gray-800 p-4 rounded-xl mb-6">
-        <label className="block text-sm text-gray-400 mb-1">Buscar por Nota ou Empresa</label>
+      <div className="bg-gray-800 p-3 sm:p-4 rounded-xl mb-4 sm:mb-6 border border-gray-700/60">
+        <label className="block text-xs sm:text-sm text-gray-400 mb-1">Buscar por Nota ou Empresa</label>
         <input 
           type="text"
           placeholder="Digite o número da nota ou o nome da empresa..."
-          className="w-full bg-gray-700 p-2 rounded text-white border border-gray-600 focus:outline-none focus:border-blue-500"
+          className="w-full bg-gray-700 p-2.5 sm:p-2 rounded text-white border border-gray-600 focus:outline-none focus:border-blue-500"
           value={filtro}
           onChange={(e) => setFiltro(e.target.value)}
         />
@@ -648,10 +648,73 @@ export default function Notas() {
 
       {/* LISTA */}
 
-      <div className="bg-gray-800 p-6 rounded-2xl">
-        <div className="max-h-[240px] overflow-y-auto pr-2">
+      <div className="bg-gray-800 p-3 sm:p-6 rounded-2xl border border-gray-700/60">
+        <div className="lg:max-h-[240px] lg:overflow-y-auto lg:pr-2">
 
-          <table className="w-full">
+          {/* VISTA MOBILE (CARDS) */}
+          <div className="lg:hidden space-y-2.5">
+            {notas.filter(n =>
+              n.numeroNF.toLowerCase().includes(filtro.toLowerCase()) ||
+              n.empresa.toLowerCase().includes(filtro.toLowerCase())
+            ).map((n) => (
+              <div
+                key={n.id}
+                className={`p-3 rounded-xl border transition-colors ${
+                  selecionadas.includes(n.id)
+                    ? "bg-blue-900/20 border-blue-500/60"
+                    : "bg-gray-900/60 border-gray-700"
+                }`}
+              >
+                <div className="flex items-start gap-3">
+                  <input
+                    type="checkbox"
+                    checked={selecionadas.includes(n.id)}
+                    onChange={() => toggleNota(n.id)}
+                    className="mt-1 w-5 h-5 accent-blue-600 shrink-0"
+                  />
+                  <div className="flex-1 min-w-0">
+                    <div className="flex justify-between items-start gap-2">
+                      <div className="font-bold text-gray-100 text-sm leading-snug break-words">{n.empresa}</div>
+                      <div className="font-bold text-green-400 text-sm whitespace-nowrap shrink-0 tabular-nums">
+                        R$ {formatarReal(n.valor)}
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 mt-2 pt-2 border-t border-gray-800">
+                      <div className="text-xs text-gray-400">
+                        NF: <span className="text-gray-200 font-medium">{n.numeroNF}</span> ·{" "}
+                        {n.data ? new Date(n.data + "T12:00:00").toLocaleDateString('pt-BR') : "-"}
+                      </div>
+                      <div className="flex gap-3 text-xs font-semibold">
+                        <button
+                          onClick={() => abrirEdicao(n)}
+                          className="text-blue-400 hover:underline py-1"
+                        >
+                          Editar
+                        </button>
+                        <button
+                          onClick={() => excluir(n.id)}
+                          disabled={role !== "admin"}
+                          className={`${role === "admin" ? "text-red-400 hover:underline" : "text-gray-600 cursor-not-allowed"} py-1`}
+                          title={role === "admin" ? "Excluir" : "Acesso Restrito"}
+                        >
+                          Excluir
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+            {notas.filter(n =>
+              n.numeroNF.toLowerCase().includes(filtro.toLowerCase()) ||
+              n.empresa.toLowerCase().includes(filtro.toLowerCase())
+            ).length === 0 && (
+              <div className="text-center py-6 text-gray-400 text-sm">Nenhuma nota disponível.</div>
+            )}
+          </div>
+
+          {/* VISTA DESKTOP (TABELA) */}
+          <table className="hidden lg:table w-full">
 
             <thead>
 
@@ -733,7 +796,7 @@ export default function Notas() {
 
         <button
           onClick={() => setModal(true)}
-          className="mt-6 bg-green-600 px-4 py-2 rounded"
+          className="mt-5 sm:mt-6 w-full sm:w-auto bg-green-600 hover:bg-green-700 px-5 py-2.5 sm:py-2 rounded-lg font-semibold"
         >
           Criar fatura / boleto
         </button>
@@ -744,9 +807,9 @@ export default function Notas() {
 
       {modal && (
 
-        <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center z-50 p-3 sm:p-4">
 
-          <div className="bg-gray-800 p-6 rounded-xl w-96 max-h-[90vh] overflow-y-auto">
+          <div className="bg-gray-800 p-4 sm:p-6 rounded-xl w-full max-w-md max-h-[90vh] overflow-y-auto border border-gray-700 shadow-2xl">
 
             <h2 className="text-xl mb-4">
               Gerar boletos
@@ -847,9 +910,9 @@ export default function Notas() {
       {/* MODAL CÓDIGO DE BARRAS */}
 
       {modalBarcode && (
-        <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50">
-          <div className="bg-gray-800 p-6 rounded-xl w-96">
-            <h2 className="text-xl mb-4 font-bold text-blue-400">Adicionar via Código de Barras</h2>
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center z-50 p-3 sm:p-4">
+          <div className="bg-gray-800 p-4 sm:p-6 rounded-xl w-full max-w-md max-h-[90vh] overflow-y-auto border border-gray-700 shadow-2xl">
+            <h2 className="text-lg sm:text-xl mb-4 font-bold text-blue-400">Adicionar via Código de Barras</h2>
 
             <label className="block text-gray-400 text-sm mb-1">Passe o leitor aqui (Chave 44 dígitos)</label>
             <input
@@ -927,9 +990,9 @@ export default function Notas() {
       {/* MODAL MANUAL */}
 
       {modalManual && (
-        <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50">
-          <div className="bg-gray-800 p-6 rounded-xl w-96">
-            <h2 className="text-xl mb-4 font-bold text-purple-400">Adicionar Nota Manual</h2>
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center z-50 p-3 sm:p-4">
+          <div className="bg-gray-800 p-4 sm:p-6 rounded-xl w-full max-w-md max-h-[90vh] overflow-y-auto border border-gray-700 shadow-2xl">
+            <h2 className="text-lg sm:text-xl mb-4 font-bold text-purple-400">Adicionar Nota Manual</h2>
 
             <label className="block text-gray-400 text-sm mb-1">Número da Nota</label>
             <input
@@ -1023,9 +1086,9 @@ export default function Notas() {
       {/* MODAL EDIÇÃO */}
 
       {modalEdit && (
-        <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50">
-          <div className="bg-gray-800 p-6 rounded-xl w-96 font-sans">
-            <h2 className="text-xl mb-4 font-bold text-blue-400">Editar Nota</h2>
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center z-50 p-3 sm:p-4">
+          <div className="bg-gray-800 p-4 sm:p-6 rounded-xl w-full max-w-md max-h-[90vh] overflow-y-auto border border-gray-700 shadow-2xl font-sans">
+            <h2 className="text-lg sm:text-xl mb-4 font-bold text-blue-400">Editar Nota</h2>
 
             <label className="block text-gray-400 text-sm mb-1">Número da Nota</label>
             <input
@@ -1069,9 +1132,9 @@ export default function Notas() {
 
       {/* MODAL CONFIRMAÇÃO XML */}
       {modalXML && xmlData && (
-        <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50">
-          <div className="bg-gray-800 p-6 rounded-xl w-96 border border-gray-700">
-            <h2 className="text-xl mb-4 font-bold text-blue-400">Confirmar Importação XML</h2>
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center z-50 p-3 sm:p-4">
+          <div className="bg-gray-800 p-4 sm:p-6 rounded-xl w-full max-w-md max-h-[90vh] overflow-y-auto border border-gray-700 shadow-2xl">
+            <h2 className="text-lg sm:text-xl mb-4 font-bold text-blue-400">Confirmar Importação XML</h2>
 
             <div className="bg-gray-900/50 p-4 rounded-lg mb-4 space-y-2 border border-gray-700">
               <p className="text-sm text-gray-400">Nota: <span className="text-white font-medium">{xmlData.numero}</span></p>

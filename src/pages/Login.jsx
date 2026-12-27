@@ -36,9 +36,9 @@ export default function Login() {
   }
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gray-800">
+    <div className="flex items-center justify-center min-h-screen bg-gray-800 p-4">
 
-      <form onSubmit={entrar} className="bg-gray-600 p-8 rounded-2xl shadow-lg w-96">
+      <form onSubmit={entrar} className="bg-gray-600 p-6 sm:p-8 rounded-2xl shadow-lg w-full max-w-sm">
         <h2 className="text-gray-200 text-2xl font-bold mb-6 text-center">Login</h2>
 
         <input

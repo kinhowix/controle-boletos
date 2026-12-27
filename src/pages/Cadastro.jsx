@@ -119,19 +119,19 @@ export default function Cadastro() {
   }
 
   return (
-    <div className="flex bg-gray-900 min-h-screen">
+    <div className="flex w-full bg-gray-900 min-h-screen">
       <Sidebar />
 
-      <div className="flex-1 text-white">
+      <div className="flex-1 min-w-0 text-white overflow-x-clip">
         <Header />
 
-        <div className="p-6 max-w-6xl mx-auto">
-          <h1 className="text-3xl font-bold mb-8 text-blue-400">Controle de Acessos</h1>
+        <div className="p-3 sm:p-5 lg:p-6 max-w-6xl mx-auto">
+          <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-5 sm:mb-8 text-blue-400">Controle de Acessos</h1>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-8">
             {/* FORMULÁRIO */}
             <div className="lg:col-span-1">
-              <div className="bg-gray-800 p-6 rounded-2xl shadow-xl border border-gray-700">
+              <div className="bg-gray-800 p-4 sm:p-6 rounded-2xl shadow-xl border border-gray-700">
                 <h2 className="text-xl font-semibold mb-6 flex items-center gap-2">
                   <span>➕</span> Novo Usuário
                 </h2>
@@ -227,11 +227,11 @@ export default function Cadastro() {
             {/* LISTAGEM */}
             <div className="lg:col-span-2">
               <div className="bg-gray-800 rounded-2xl shadow-xl overflow-hidden border border-gray-700">
-                <div className="p-6 bg-gray-800/50 border-b border-gray-700 flex justify-between items-center">
-                  <h2 className="text-xl font-semibold flex items-center gap-2">
+                <div className="p-4 sm:p-6 bg-gray-800/50 border-b border-gray-700 flex justify-between items-center gap-2">
+                  <h2 className="text-base sm:text-xl font-semibold flex items-center gap-2">
                     <span>👥</span> Usuários Cadastrados
                   </h2>
-                  <span className="bg-blue-600/20 text-blue-400 px-3 py-1 rounded-full text-xs font-bold uppercase">
+                  <span className="bg-blue-600/20 text-blue-400 px-3 py-1 rounded-full text-xs font-bold uppercase shrink-0">
                     {usuarios.length} Ativos
                   </span>
                 </div>
@@ -240,22 +240,22 @@ export default function Cadastro() {
                   <table className="w-full text-left">
                     <thead className="bg-gray-900/50">
                       <tr>
-                        <th className="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-widest">Usuário</th>
-                        <th className="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-widest text-center">Nível</th>
-                        <th className="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-widest text-right">Ações</th>
+                        <th className="px-3 sm:px-6 py-3 sm:py-4 text-xs font-bold text-gray-400 uppercase tracking-widest">Usuário</th>
+                        <th className="px-3 sm:px-6 py-3 sm:py-4 text-xs font-bold text-gray-400 uppercase tracking-widest text-center">Nível</th>
+                        <th className="px-3 sm:px-6 py-3 sm:py-4 text-xs font-bold text-gray-400 uppercase tracking-widest text-right">Ações</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-700/50">
                       {usuarios.map((u) => (
                         <tr key={u.id} className="hover:bg-gray-700/50 transition duration-150">
-                          <td className="px-6 py-4">
-                            <div className="font-medium text-gray-200">{u.email}</div>
+                          <td className="px-3 sm:px-6 py-3 sm:py-4">
+                            <div className="font-medium text-gray-200 text-xs sm:text-sm break-all">{u.email}</div>
                             {u.email === auth.currentUser?.email && (
                               <span className="text-[10px] bg-green-600/20 text-green-400 px-1.5 py-0.5 rounded uppercase font-bold">Você</span>
                             )}
                           </td>
-                          <td className="px-6 py-4 text-center">
-                            <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                          <td className="px-3 sm:px-6 py-3 sm:py-4 text-center whitespace-nowrap">
+                            <span className={`px-2.5 sm:px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                               u.role === "admin" 
                                 ? "bg-purple-600/20 text-purple-400 border border-purple-600/50" 
                                 : "bg-gray-600/20 text-gray-400 border border-gray-600/50"
@@ -263,7 +263,7 @@ export default function Cadastro() {
                               {u.role === "admin" ? "Admin" : "Comum"}
                             </span>
                           </td>
-                          <td className="px-6 py-4 text-right">
+                          <td className="px-3 sm:px-6 py-3 sm:py-4 text-right">
                             <button
                               onClick={() => excluirUsuario(u.id, u.email)}
                               disabled={u.email === auth.currentUser?.email}
@@ -307,8 +307,8 @@ export default function Cadastro() {
                 </div>
               </div>
 
-              <div className="p-6">
-                <form onSubmit={salvarSenhaBackup} className="flex flex-col md:flex-row gap-4 items-end">
+              <div className="p-4 sm:p-6">
+                <form onSubmit={salvarSenhaBackup} className="flex flex-col md:flex-row gap-4 items-stretch md:items-end">
                   <div className="flex-1">
                     <label className="block text-xs text-gray-400 uppercase tracking-wider mb-2">Nova Senha de Backup</label>
                     <input
@@ -336,7 +336,7 @@ export default function Cadastro() {
                   <button
                     type="submit"
                     disabled={salvandoSenha}
-                    className={`px-6 py-3 rounded-xl font-bold text-white transition-all shadow-lg whitespace-nowrap ${
+                    className={`w-full md:w-auto px-6 py-3 rounded-xl font-bold text-white transition-all shadow-lg whitespace-nowrap ${
                       salvandoSenha
                         ? "bg-gray-600 cursor-not-allowed opacity-50"
                         : "bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 transform hover:-translate-y-0.5"
